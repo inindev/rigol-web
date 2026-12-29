@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/tek/">
+<title>Scope, Tek-style layout</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b0f16'/><path d='M1 11h3V5h4v6h4V5h3' fill='none' stroke='%23ffe14d' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="file" class="flat" aria-haspopup="true">File</button>
+  <button id="undo" class="flat" disabled title="Undo the last settings change (Cmd or Ctrl+Z)">Undo</button>
+  <button id="help" class="flat" aria-haspopup="true">Help</button>
+  <span id="model"></span>
+  <div class="panel">
+    <button id="autoset" title="Let the scope choose settings for the signal. Undo brings yours back.">Autoset</button>
+    <button id="force" title="Trigger now (F)">Force</button>
+    <button id="single" class="lamp" title="Capture one trigger, then stop (S)">Single/Seq</button>
+    <button id="run" class="lamp" title="Run or stop acquisition (Space)">Run/Stop</button>
+  </div>
+</header>
+
+<main>
+  <section class="view">
+    <div class="vhead"><h1>Waveform View</h1><span id="note" role="status"></span>
+      <div class="seg small" id="mode" role="group" aria-label="Display mode"><button data-v="stacked">Stacked</button><button data-v="overlay">Overlay</button></div></div>
+    <div class="screen"><canvas id="cv" aria-label="Oscilloscope waveforms"></canvas>
+      <div id="empty" class="empty" hidden></div></div>
+  </section>
+  <aside id="results" aria-label="Results">
+    <div class="add"><button id="bcur" title="Show or hide cursors (C)">Cursors</button><button id="bmeas" title="Add a measurement (M)">Measure</button></div>
+    <div id="rlist"></div>
+  </aside>
+</main>
+
+<footer id="bar" aria-label="Settings"></footer>
+<div id="menu" class="menu" role="dialog" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

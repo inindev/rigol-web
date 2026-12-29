@@ -24,6 +24,8 @@ from vxi11 import Instrument, LostReply, VxiError
 STATIC = pathlib.Path(__file__).resolve().parent / "static"
 FILES = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
          "/style.css": ("style.css", "text/css; charset=utf-8")}
+FILES |= {"/tek" + k: ("tek/" + name, ctype) for k, (name, ctype) in FILES.items()}
+FILES["/tek"] = FILES["/tek/"]
 
 # Every setting the page may change: float, int, or a set of allowed words.
 # The order is the order changes are applied in, because some limit others.
