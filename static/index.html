@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigol scope</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23101416'/><path d='M1 8c2-7 4-7 7 0s5 7 7 0' fill='none' stroke='%23f5d63d' stroke-width='1.6'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="run" class="run" title="Space">Run</button>
+  <button id="single" title="Capture one trigger, then stop (S)">Single</button>
+  <button id="force" title="Trigger now, without waiting for the signal (F)">Force</button>
+  <span id="status" class="status" role="status">Connecting</span>
+  <span class="spacer"></span>
+  <button id="cursors" aria-pressed="false" title="C">Cursors</button>
+  <button id="undo" disabled title="Undo the last settings change (Cmd or Ctrl+Z)">Undo</button>
+  <button id="auto" title="Let the scope pick settings for the signal. Undo brings yours back.">Auto setup</button>
+  <details class="menu" id="save"><summary>Save</summary><div class="pop">
+    <button data-save="png">Plot image (PNG)</button>
+    <button data-save="csv">Trace data (CSV)</button>
+    <button data-save="scope">Scope's own screen (PNG)</button>
+  </div></details>
+  <details class="menu" id="help"><summary aria-label="Mouse and keyboard help">?</summary><div class="pop help">
+    <dl>
+      <dt>Scroll on plot</dt><dd>time/div</dd>
+      <dt>Shift + scroll</dt><dd>V/div, selected channel</dd>
+      <dt>Drag plot sideways</dt><dd>move in time</dd>
+      <dt>Drag plot up or down</dt><dd>move selected channel</dd>
+      <dt>Drag a marker</dt><dd>ground, trigger level, trigger time</dd>
+      <dt>Double-click a marker</dt><dd>center it (trigger level: middle of signal)</dd>
+      <dt>Click a trace</dt><dd>select its channel</dd>
+      <dt>Space, S, F</dt><dd>run/stop, single, force</dd>
+      <dt>1 to 4</dt><dd>select channel, press again to hide</dd>
+      <dt>← →, ↑ ↓</dt><dd>time/div, V/div</dd>
+    </dl>
+  </div></details>
+</header>
+
+<div id="alert" class="alert" role="alert" hidden></div>
+
+<main>
+  <section class="left">
+    <div class="plot"><canvas id="cv" aria-label="Oscilloscope trace"></canvas></div>
+    <div id="curbox" class="curbox" hidden></div>
+    <div class="timebar">
+      <div class="field"><label for="tdiv">Time/div</label><div class="step"><button data-step="t-" aria-label="Less time per division">−</button><select id="tdiv"></select><button data-step="t+" aria-label="More time per division">+</button></div></div>
+      <div class="field"><label for="tpos">Position</label><input id="tpos" class="num" spellcheck="false"><button id="tzero" title="Put the trigger at the center">Center</button></div>
+      <div class="field"><label for="acq">Acquire</label><select id="acq"><option value="NORM">Normal</option><option value="AVER">Average</option><option value="PEAK">Peak detect</option><option value="HRES">High res</option></select><select id="avg" aria-label="Number of averages"></select></div>
+      <div class="field"><label for="mdep">Memory</label><select id="mdep"></select></div>
+      <div class="field"><label>Sample rate</label><output id="srat"></output></div>
+    </div>
+    <div class="meas" id="meas"></div>
+  </section>
+
+  <aside>
+    <div id="chans"></div>
+    <section class="card trig" id="trig">
+      <h2>Trigger</h2>
+      <div id="trigother" class="note" hidden></div>
+      <div id="trigedge">
+        <div class="row"><label>Source</label><div class="seg" data-key="TRIG:EDG:SOUR"></div></div>
+        <div class="row"><label>Edge</label><div class="seg" data-key="TRIG:EDG:SLOP"></div></div>
+        <div class="row"><label for="tlev">Level</label><input id="tlev" class="num" spellcheck="false"><button id="thalf" title="Set the level to the middle of the signal">50%</button></div>
+        <div class="row"><label>Mode</label><div class="seg" data-key="TRIG:SWE"></div></div>
+        <div class="row"><label for="tcoup">Coupling</label><select id="tcoup"><option value="DC">DC</option><option value="AC">AC</option><option value="LFR">Reject low freq</option><option value="HFR">Reject high freq</option></select></div>
+        <div class="row"><label for="thold">Holdoff</label><input id="thold" class="num" spellcheck="false"><label class="chk"><input type="checkbox" id="tnrej">Noise reject</label></div>
+      </div>
+    </section>
+  </aside>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
